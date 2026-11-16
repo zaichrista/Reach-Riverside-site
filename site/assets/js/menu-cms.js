@@ -72,17 +72,31 @@ tabs.hidden = intro.hidden = true;
 
 var drawn = "", live = [];
 
-/* All live menus go on the page as one long list of sections under three dividers: Food, Drinks, Wines.
+/* All live menus go on the page as one long list of sections under dividers: Prix Fixe, Food, Drinks, Wines.
    A menu's divider comes from its name below; any menu not named here is Food. Section ids are the hash
-   targets, e.g. menus.html#brunch. A single-menu page (e.g. Christmas) is drawn without a divider. */
-var GROUPS = ["Food", "Drinks", "Wines"];
-var GROUP_OF = { cocktails: "Drinks", drinks: "Drinks", wines: "Wines", wine: "Wines" };
+   targets, e.g. menus.html#brunch. A single-menu page (e.g. Christmas) is drawn without a divider.
+   A menu named in SETS is a prix fixe (set) menu: its courses (the Section column) are joined into one section, with the
+   courses as sub-headings, the price line shows under the divider and the terms at the foot of the section. Its price and terms are changed here. */
+var GROUPS = ["Prix Fixe", "Food", "Drinks", "Wines"];
+var GROUP_OF = { cocktails: "Drinks", drinks: "Drinks", wines: "Wines", wine: "Wines", "lunch-prix-fixe": "Prix Fixe" };
+var SETS = { "lunch-prix-fixe": {
+  note: "Mon–Fri, 12–3pm · Two courses £23.50 · Three courses £28.50",
+  terms: "Terms and conditions: the Lunch Prix Fixe is subject to availability. It cannot be used with any other offer or discount, and it is not available for Christmas lunch."
+} };
+var COURSES = ["starters", "mains", "desserts"]; /* order of a set menu's courses; any other course sits with the mains */
 function show() {
   var secs = [];
   GROUPS.forEach(function (g) {
     live.forEach(function (m) {
       if ((GROUP_OF[m.slug] || "Food") !== g) return;
-      m.sections.forEach(function (s) { if (live.length > 1) s.group = g; secs.push(s); });
+      var list = m.sections;
+      if (SETS[m.slug]) {
+        var items = [];
+        var rank = function (s) { var i = COURSES.indexOf(s.id); return i < 0 ? 1 : i; };
+        m.sections.slice().sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (s) { items.push("#" + s.title); items = items.concat(s.items); });
+        list = [{ id: m.slug, title: m.title, group: "", groupNote: SETS[m.slug].note, terms: SETS[m.slug].terms, items: items }];
+      }
+      list.forEach(function (s) { if (live.length > 1) s.group = g; secs.push(s); });
     });
   });
   tabs.hidden = intro.hidden = true;

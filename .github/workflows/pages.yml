@@ -1,5 +1,8 @@
 name: Deploy to GitHub Pages
 
+# NOTE: this publishes the GitHub Pages copy of ./site only. It does NOT release
+# to Wix, which serves https://www.thereachriverside.com. See docs/RELEASE_PROCESS.md.
+# Every push to main runs this, including documentation-only pushes.
 on:
   push:
     branches: [main]
@@ -15,7 +18,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate site (secrets, metadata, links, sitemap/robots, JS syntax)
+        run: node scripts/check-site.mjs
+
   deploy:
+    needs: validate
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -4,7 +4,7 @@ import { fetchEvents } from "../../js/wix/events.js";
 
 const strip = document.getElementById("up-strip"), band = document.getElementById("up-band");
 if (strip || band) {
-  const BOOK = "https://restaurant-1779620176.resos.com/booking";
+  const BOOK = "/booking";
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const fmt = (iso, tz, o) => { try { return new Intl.DateTimeFormat("en-GB", Object.assign({ timeZone: tz || "Europe/London" }, o)).format(new Date(iso)); } catch (e) { return ""; } };
   const day = e => fmt(e.startDateIso, e.timeZoneId, { weekday: "short", day: "numeric", month: "short" });

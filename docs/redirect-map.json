@@ -1,0 +1,25 @@
+{
+  "_comment": "Legacy-URL redirect map for T06. Source of truth for scripts/redirects.mjs. Nothing here has been created on Wix. status: 'propose' = recommended for the first rollout once the owner approves; 'hold' = evidence exists but the target needs an owner decision (not applied); 'none' = deliberately left as a genuine 404. 'evidence' says where the URL came from.",
+  "origin": "https://www.thereachriverside.com",
+  "oldOrigins": ["https://www.thereachbrasserie.com", "https://thereachbrasserie.com"],
+  "redirects": [
+    { "from": "/about", "to": "/about.html", "status": "propose", "evidence": "Audit A03: legacy search result for old domain /about; production /about is 404 (re-observed 15 Oct 2026). Not present in the archived Jan 2026 sitemap, so search-result evidence could not be re-verified." },
+    { "from": "/contact", "to": "/contact.html", "status": "propose", "evidence": "Clean-URL twin of an existing page; production /contact is 404 (audit A03, re-observed 15 Oct 2026). No archive or search evidence that it was ever linked." },
+    { "from": "/menus", "to": "/menus.html", "status": "propose", "evidence": "Clean-URL twin of an existing page; production /menus is 404 (audit A03, re-observed 15 Oct 2026). No archive or search evidence that it was ever linked." },
+    { "from": "/mediterranean", "to": "/menus.html", "status": "propose", "evidence": "Wayback Machine, 10 May 2026 capture: old Editor-site page 'The Reach Brasserie' describing the Mediterranean food selection; listed in the archived 29 Jan 2026 pages-sitemap.xml. Menus is the equivalent." },
+    { "from": "/reservations", "to": "/contact.html", "status": "propose", "needsOwner": true, "evidence": "Wayback Machine: old 'RESERVATIONS' page, listed in the archived 29 Jan 2026 pages-sitemap.xml. The new site has no on-site booking page (bookings go to Resos); contact.html has the booking button, phone and hours. Closest equivalent, but a judgement call." },
+    { "from": "/gallery", "to": "/", "status": "hold", "evidence": "Wayback Machine (10 May 2026): old 'GALLERY' page. The new homepage has an Instagram photo reel but no gallery page. Redirecting to the homepage is a weak match; owner to choose redirect or genuine 404." },
+    { "from": "/experiences", "to": "/whats-on.html", "status": "hold", "evidence": "Wayback Machine: old 'ARABIAN NIGHT' event page. Dated event; the new What's On page lists no such event. Owner to choose redirect or 404." },
+    { "from": "/projects-7", "to": "/", "status": "hold", "evidence": "Wayback Machine: old \"ZACK'S BAR - Coming soon\" page. Nothing equivalent exists on the new site. Owner to decide." },
+    { "from": "/general-5", "to": "/privacy.html", "status": "hold", "evidence": "Wayback Machine: old privacy policy page ('PRIVATE POLICY'). Target does not exist yet; revisit after T11 publishes an approved notice. Do not apply while /privacy.html is missing." },
+    { "from": "/reservation", "to": null, "status": "none", "evidence": "Old booking-confirmation step of the Wix Table Reservations flow (transactional, no content). Leave as a true 404." },
+    { "from": "/reservation-details", "to": null, "status": "none", "evidence": "Old booking-details step of the Wix Table Reservations flow (transactional, no content). Leave as a true 404." },
+    { "from": "/experience-details", "to": null, "status": "none", "evidence": "Old dynamic event-detail template page with no canonical. Leave as a true 404." },
+    { "from": "/portfolio-collections/my-portfolio/wines", "to": null, "status": "none", "evidence": "One of 13 archived Editor portfolio-item pages (titles such as Coffee, Wines, Octopus, Event|Catering). Low value; leave as true 404 unless Search Console shows traffic. Do NOT use a group redirect on /portfolio-collections/ without owner approval." },
+    { "from": "/_files/ugd/*.pdf", "to": null, "status": "none", "evidence": "Seven old document files (PDF) archived at /_files/ugd/6774fc_*.pdf, probably old menus; content could not be identified (archive truncated five of them). Not applied: unknown whether the platform lets a redirect shadow /_files/ paths. Revisit with Search Console data." }
+  ],
+  "controls404": [
+    "/redirect-control-nonexistent-page",
+    "/nested/redirect-control/missing"
+  ]
+}

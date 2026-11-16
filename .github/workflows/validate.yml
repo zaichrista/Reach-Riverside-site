@@ -1,0 +1,21 @@
+name: Validate site
+
+# Runs the same checks that gate the Pages deployment, on pull requests and on
+# demand, so problems are visible before anything reaches main. Publishes nothing.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate site (secrets, metadata, links, sitemap/robots, JS syntax)
+        run: node scripts/check-site.mjs

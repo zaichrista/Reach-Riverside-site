@@ -1,2 +1,14 @@
 .env.local
 .DS_Store
+
+# Wix CLI operational logs. These can contain authorization headers, refresh
+# tokens and cookies, so they must never be tracked. (.wix/topology.json is
+# non-secret site topology and stays tracked.)
+.wix/*.log
+.wix/debug.log*
+*.log
+
+# Any other local environment files
+.env
+.env.*
+!.env.example

@@ -15,7 +15,7 @@
   function tags(t){return t?'<span class="tags" aria-label="Dietary: '+esc(t.replace(/V G/,'VG'))+'">'+esc(t.split(' ').join(' · '))+'</span>':''}
   var html='', last='';
   MENU.forEach(function(s){
-    if(s.group!==last){html+='<div class="menu-label">'+esc(s.group)+'</div>'; last=s.group;}
+    if(s.group!==last){html+='<div class="menu-label">'+esc(s.group)+'</div>'+(s.groupNote?'<p class="menu-group-note">'+esc(s.groupNote)+'</p>':''); last=s.group;}
     var body='';
     if(s.note) body+='<p class="mh-note">'+esc(s.note)+'</p>';
     if(s.wine) body+='<div class="wine-head"><span></span><span>'+esc(s.head[0])+'</span><span>'+esc(s.head[1])+'</span></div>';
@@ -27,6 +27,7 @@
         body+='<div class="mrow"><span class="n">'+esc(it[0])+tags(it[3])+'</span><span class="p">'+esc(money(it[1]))+'</span>'+(it[2]?'<span class="d">'+esc(it[2])+'</span>':'')+'</div>';
       }
     });
+    if(s.terms) body+='<p class="mh-terms">'+esc(s.terms)+'</p>';
     html+='<section class="mh" id="'+s.id+'" data-open="false"><button type="button" aria-expanded="false" aria-controls="p-'+s.id+'">'+esc(s.title)+'</button>'+
           '<div class="mh-panel" id="p-'+s.id+'" role="region"><div><div class="mh-inner">'+body+'</div></div></div></section>';
   });

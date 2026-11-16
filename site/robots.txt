@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.thereachriverside.com/sitemap.xml
+Sitemap: https://www.thereachriverside.com/sitemap-pages.xml

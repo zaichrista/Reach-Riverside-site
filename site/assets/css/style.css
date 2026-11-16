@@ -1,8 +1,10 @@
 /* The Reach Riverside */
-@font-face{font-family:"Tinos";src:url("../fonts/tinos-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Tinos";src:url("../fonts/tinos-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Tinos";src:url("../fonts/tinos-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Belleza";src:url("../fonts/belleza-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+/* Cormorant "400" deliberately loads the SemiBold (600) files: the regular weight is too thin for headlines */
+@font-face{font-family:"Cormorant";src:url("../fonts/cormorant-latin-600-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant";src:url("../fonts/cormorant-latin-600-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Cormorant";src:url("../fonts/cormorant-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant";src:url("../fonts/cormorant-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Lato";src:url("../fonts/lato-latin-300-normal.woff2") format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"Lato";src:url("../fonts/lato-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Lato";src:url("../fonts/lato-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -11,7 +13,7 @@
   --blue:#0E1220; --gold:#D4AF37; --cream:#F7F3E9; --char:#1A1A1A; --stone:#C9C4B8;
   --bg:var(--cream); --fg:var(--char); --head:var(--blue); --rule:rgba(14,18,32,.28);
   --p1:#F7F3E9; --p2:#EBE6DA; --p3:#EFE3C5;
-  --serif:"Tinos","Times New Roman",Times,serif; --label:"Belleza","Lato",sans-serif; --sans:"Lato","Helvetica Neue",Arial,sans-serif;
+  --serif:"Cormorant","Times New Roman",Times,serif; --label:"Belleza","Lato",sans-serif; --sans:"Lato","Helvetica Neue",Arial,sans-serif;
   --pill-solid-bg:var(--blue); --pill-solid-fg:var(--cream);
 }
 html[data-theme="night"]{
@@ -136,7 +138,7 @@ dl.facts{margin-left:0;margin-right:0}
 .part-media{margin:0}
 .part-media img{height:min(calc(100svh - 230px),600px);width:auto;max-width:100%;aspect-ratio:650/815;object-fit:cover;border-radius:8px}
 .part-copy{padding-bottom:8%}
-.part-title{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,2.9vw,2.7rem);line-height:1.05;margin:0;text-transform:lowercase;color:var(--head)}
+.part-title{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,2.9vw,2.7rem);line-height:1.05;margin:0;text-transform:lowercase;color:var(--head)}
 .part-sub{font-size:clamp(16px,1.3vw,18px);margin:.9em 0 1.1em;color:var(--fg)}
 .part-copy p{margin:0 0 1.5em;max-width:26em;font-size:15.5px;color:var(--fg)}
 .part-link{font-size:14px;letter-spacing:.22em;text-transform:lowercase;text-decoration:none;color:var(--fg);border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color .3s}
@@ -222,6 +224,8 @@ dl.facts{margin-left:0;margin-right:0}
 .menu-wrap{padding:124px 28px 96px;max-width:1360px;margin:0 auto}
 .menu-label{display:flex;align-items:center;gap:22px;margin:48px 0 6px;font-family:var(--label);font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--head);opacity:.75}
 .menu-label::before,.menu-label::after{content:"";flex:1;border-top:1px solid var(--rule)}
+.mh-terms{margin:22px 0 0;font-size:13px;line-height:1.6;letter-spacing:.03em;opacity:.8;color:var(--head)}
+.menu-group-note{text-align:center;margin:6px 0 14px;font-size:17px;letter-spacing:.04em;color:var(--head)}
 .mh{border-bottom:1px solid var(--rule)}
 .mh>button{display:block;width:100%;background:none;border:0;cursor:pointer;color:var(--head);font-family:var(--serif);text-transform:uppercase;font-weight:400;font-size:clamp(2.1rem,5vw,4.6rem);line-height:1.14;padding:.08em 0 .02em;text-align:center;letter-spacing:.005em;transition:opacity .3s,letter-spacing .6s}
 .mh>button:hover{opacity:.62}
@@ -510,10 +514,10 @@ body.xmas .foot-grid a:hover{color:var(--x-gold-lt)}
 .cards--4 .x-price{font-size:clamp(3.6rem,5.2vw,5rem);font-weight:700;line-height:.95;letter-spacing:-.02em;margin:.1em 0 .9em;padding-bottom:.45em;border-bottom:1px solid var(--x-gold)}
 .cards--4 .x-price small{display:block;margin:.7em 0 0;font-size:12px;font-weight:400;letter-spacing:.18em}
 .cards--4 .card .x-price{color:var(--head)}
-.cards--4 .card h3{line-height:1.2;min-height:2.4em}
-@media (max-width:640px){ .cards--4 .card h3{min-height:0} }
-.cards--4 .x-price{margin-bottom:.7em;padding-bottom:0;border-bottom:0}
-.cards--4 .x-price small{margin-top:.5em}
+.cards--4 .card{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start}
+.cards--4 .card h3{font-size:1.5rem;line-height:1.2;margin-bottom:.1em}
+.cards--4 .x-price{margin:0 0 .7em;padding-bottom:0;border-bottom:0;font-variant-numeric:lining-nums}
+.cards--4 .x-price small{margin-top:.9em}
 
 /* menu: Christmas link in gold */
 .overlay nav a.nav-xmas{color:var(--gold)}
@@ -591,3 +595,7 @@ body:has(.job-dialog[open]){overflow:hidden}
 .jd-body li{margin:0 0 .45em}
 .jd-foot{margin-top:28px}
 @media (max-width:700px){ .job-dialog .jd-in{padding:48px 24px 28px} }
+
+/* labels: every small uppercase tracked label is Belleza (it has no bold, so weight 400) */
+.clock,.scroll-cue,.facts dt,.quote a,.foot-grid h3,.card .tag,.up-card .tag,.form label,.form .grp,
+.mh-note,.wine-head,.x-price small,.x-feast .x-fp small,.up-strip li span,.jd-meta{font-family:var(--label);font-weight:400}

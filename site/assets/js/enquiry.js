@@ -110,7 +110,7 @@ if (root) {
     foot.appendChild(els.btn);
     if (!root.hasAttribute('data-no-alt')) {
     foot.appendChild(document.createTextNode(' '));
-    var alt = el('a', { class: 'pill', href: 'https://restaurant-1779620176.resos.com/booking', target: '_blank', rel: 'noopener' }, 'Book a table instead');
+    var alt = el('a', { class: 'pill', href: '/booking', target: '_blank', rel: 'noopener' }, 'Book a table instead');
     foot.appendChild(alt);
     }
     formEl.appendChild(foot);
