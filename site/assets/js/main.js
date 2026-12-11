@@ -95,6 +95,8 @@
     /* a section taller than the window holds with its bottom edge in view instead */
     function fitHolds(){ held.forEach(function(s){ s.style.top=Math.min(0,window.innerHeight-s.offsetHeight)+'px'; }); }
     fitHolds(); window.addEventListener('resize',fitHolds); window.addEventListener('load',fitHolds);
+    /* sections can grow after load, e.g. when the booking widget arrives */
+    if('ResizeObserver' in window){ var ro=new ResizeObserver(fitHolds); held.forEach(function(s){ ro.observe(s); }); }
   }
 
   /* day-part timeline: shows where you are, and each time of day is clickable */
@@ -235,11 +237,18 @@
 (function(){
   var hero=document.querySelector('.hero'), cue=document.querySelector('.hero-card .mark');
   if(!hero||!cue) return;
+  var booking=document.getElementById('ot-widget');
   function place(){
     var h=hero.getBoundingClientRect(), c=cue.getBoundingClientRect();
+    /* the tree stands just above the booking widget; the wide widget has about 12px of clear space above its heading */
+    if(booking){
+      var gap=window.matchMedia('(max-width:640px), (max-height:500px) and (pointer:coarse)').matches?0:12;
+      hero.style.setProperty('--tree-base',Math.max(0,Math.round(h.bottom-booking.getBoundingClientRect().top-gap))+'px');
+    }
     hero.style.setProperty('--cue-th',Math.max(80,Math.round(h.bottom-c.bottom))+'px');
   }
   place(); window.addEventListener('resize',place); window.addEventListener('load',place);
+  if('ResizeObserver' in window) new ResizeObserver(place).observe(hero);
   if(cue.complete===false) cue.addEventListener('load',place);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(place);
 })();

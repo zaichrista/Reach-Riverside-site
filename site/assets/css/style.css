@@ -91,12 +91,12 @@ html[data-theme="night"] .toast{background:var(--cream);color:var(--blue)}
 .overlay-foot a{text-decoration:none}
 
 /* hero (Flor-style): card sized so the whole hero sits inside the window */
-.hero{--cw:min(1120px,calc(100vw - 80px),max(560px,calc((100svh - 470px) * 1.87)));min-height:100svh;padding:118px 0 36px;text-align:center;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+.hero{--cw:min(1120px,calc(100vw - 80px),max(420px,calc((100svh - 540px) * 1.87)));min-height:100svh;padding:118px 0 8px;text-align:center;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
  background:radial-gradient(55% 50% at 8% 18%,rgba(212,175,55,.20),transparent 70%),radial-gradient(50% 45% at 92% 88%,rgba(201,196,184,.85),transparent 72%),radial-gradient(40% 40% at 4% 92%,rgba(201,196,184,.55),transparent 70%),radial-gradient(35% 35% at 96% 6%,rgba(201,196,184,.5),transparent 70%),var(--cream);transition:background .6s}
 html[data-theme="night"] .hero{background:radial-gradient(55% 50% at 8% 18%,rgba(212,175,55,.14),transparent 70%),radial-gradient(50% 45% at 92% 88%,rgba(58,64,88,.5),transparent 72%),radial-gradient(40% 40% at 4% 92%,rgba(58,64,88,.38),transparent 70%),#0E1220}
 .clock{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--fg);margin:0}
 .hero-stage{display:contents}
-.hero-tree-wrap{--th:min(88svh,calc((100vw - 80px) * .72));--W:calc(var(--th) * 1024 / 1535);--c:max(calc((100vw - var(--cw)) / 2),calc(var(--W) / 2));position:absolute;bottom:0;height:var(--th);width:var(--W);left:calc(var(--c) - var(--W) / 2);pointer-events:none}
+.hero-tree-wrap{--th:min(62svh,calc((100vw - 80px) * .5));--W:calc(var(--th) * 1024 / 1535);--c:max(calc((100vw - var(--cw)) / 2),calc(min(88svh,(100vw - 80px) * .72) * 1024 / 1535 / 2));position:absolute;bottom:var(--tree-base,28px);height:var(--th);width:var(--W);left:calc(var(--c) - var(--W) / 2);pointer-events:none}
 .hero-tree-link{position:absolute;inset:0;z-index:2;pointer-events:none;-webkit-tap-highlight-color:transparent}
 .hero-tree{position:absolute;inset:0;z-index:0;width:100%;height:100%;user-select:none;pointer-events:none}
 .hero-star{animation:starpulse 2s ease-in-out infinite;position:absolute;z-index:3;left:52.3%;top:4%;width:30%;transform:translate(-50%,-50%);pointer-events:auto;transition:filter .4s ease,transform .4s ease}
@@ -107,12 +107,14 @@ html[data-theme="night"] .hero-msg{filter:invert(1)}
 .hero-card{position:relative;z-index:1;width:var(--cw);aspect-ratio:1300/695;margin:12px auto 0;border-radius:18px;overflow:hidden;box-shadow:0 40px 90px -45px rgba(14,18,32,.45)}
 .hero-card img.bg{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .hero-card::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(8,12,32,.62),rgba(8,12,32,.18) 72%)}
-.hero-card .mark{position:absolute;z-index:2;left:50%;top:50%;width:clamp(150px,20vw,270px);height:auto;transform:translate(-50%,-50%)}
+.hero-card .mark{position:absolute;z-index:2;left:50%;top:50%;width:min(clamp(150px,20vw,270px),calc(var(--cw) * .4));height:auto;transform:translate(-50%,-50%)}
 .daynight{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:26px;font-size:clamp(18px,1.6vw,23px);letter-spacing:.04em}
 .daynight button{background:none;border:0;font:inherit;color:var(--fg);opacity:.7;cursor:pointer;padding:6px 2px;transition:opacity .4s}
 .daynight button[aria-pressed="true"]{opacity:1}
 .daynight i{font-style:normal;opacity:.6}
-.scroll-cue{margin:18px 0 0;font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:.8}
+/* OpenTable reservation widget: sits under the day/night buttons; above the phone-view tree so it stays tappable */
+.ot-widget{position:relative;z-index:4;width:100%;height:120px;margin-top:6px;display:flex;flex-direction:column;align-items:center}
+.ot-widget iframe{max-width:100%}
 
 /* Isabella-style intro: fits one window */
 .intro{display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;max-width:1240px;min-height:100svh;margin:0 auto;padding:108px 44px 28px;align-items:center}
@@ -282,12 +284,13 @@ dl.facts{margin-left:0;margin-right:0}
   .pill{padding:.7em 1.2em;font-size:13px}
   .hero{padding-top:80px}
   .hero{--cw:calc(100vw - 32px)}
-  .hero-card{aspect-ratio:4/5;max-height:50svh;border-radius:14px;margin-top:22px}
+  .ot-widget{height:60px}
+  .hero-card{aspect-ratio:4/5;max-height:42svh;border-radius:14px;margin-top:22px}
   .up-strip{left:auto;right:12px;bottom:12px;width:min(190px,52%);padding:12px 14px}
   .up-strip li:nth-child(n+3){display:none}
-  .hero-tree-wrap{--th:var(--cue-th,40svh);z-index:3;left:calc(var(--W) * -.2)}
+  .hero-tree-wrap{--th:calc(var(--cue-th,40svh) * .68);z-index:3;left:calc(var(--W) * -.2)}
   .hero-msg{width:min(88vw,380px);margin:0 auto 4px}
-  .daynight,.scroll-cue{position:relative;z-index:4}
+  .daynight{position:relative;z-index:4}
   .hero-star{width:56px}
   .hero-tree-link{pointer-events:auto}
   .menu-wrap{padding:96px 16px 96px}
@@ -597,5 +600,5 @@ body:has(.job-dialog[open]){overflow:hidden}
 @media (max-width:700px){ .job-dialog .jd-in{padding:48px 24px 28px} }
 
 /* labels: every small uppercase tracked label is Belleza (it has no bold, so weight 400) */
-.clock,.scroll-cue,.facts dt,.quote a,.foot-grid h3,.card .tag,.up-card .tag,.form label,.form .grp,
+.clock,.facts dt,.quote a,.foot-grid h3,.card .tag,.up-card .tag,.form label,.form .grp,
 .mh-note,.wine-head,.x-price small,.x-feast .x-fp small,.up-strip li span,.jd-meta{font-family:var(--label);font-weight:400}

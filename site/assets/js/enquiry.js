@@ -110,7 +110,7 @@ if (root) {
     foot.appendChild(els.btn);
     if (!root.hasAttribute('data-no-alt')) {
     foot.appendChild(document.createTextNode(' '));
-    var alt = el('a', { class: 'pill', href: '/booking', target: '_blank', rel: 'noopener' }, 'Book a table instead');
+    var alt = el('a', { class: 'pill', href: 'https://www.opentable.co.uk/r/the-reach-riverside-reservations-london?restref=704265&lang=en-GB&ot_source=Restaurant%20website', target: '_blank', rel: 'noopener' }, 'Book a table instead');
     foot.appendChild(alt);
     }
     formEl.appendChild(foot);
