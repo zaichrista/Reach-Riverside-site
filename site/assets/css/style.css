@@ -602,3 +602,6 @@ body:has(.job-dialog[open]){overflow:hidden}
 /* labels: every small uppercase tracked label is Belleza (it has no bold, so weight 400) */
 .clock,.facts dt,.quote a,.foot-grid h3,.card .tag,.up-card .tag,.form label,.form .grp,
 .mh-note,.wine-head,.x-price small,.x-feast .x-fp small,.up-strip li span,.jd-meta{font-family:var(--label);font-weight:400}
+
+/* seasonal pages: per-page palettes hang off body.season--<page> */
+.season-dates{list-style:none;padding:0;line-height:2.2}
