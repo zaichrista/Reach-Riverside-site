@@ -97,7 +97,7 @@ html[data-theme="night"] .hero{background:radial-gradient(55% 50% at 8% 18%,rgba
 .clock{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--fg);margin:0}
 .hero-stage{display:contents}
 .hero-tree-wrap{--th:min(62svh,calc((100vw - 80px) * .5));--W:calc(var(--th) * 1024 / 1535);--c:max(calc((100vw - var(--cw)) / 2),calc(min(88svh,(100vw - 80px) * .72) * 1024 / 1535 / 2));position:absolute;bottom:var(--tree-base,28px);height:var(--th);width:var(--W);left:calc(var(--c) - var(--W) / 2);pointer-events:none}
-.hero-tree-link{position:absolute;inset:0;z-index:2;pointer-events:none;-webkit-tap-highlight-color:transparent}
+.hero-tree-link{position:absolute;inset:0;z-index:2;pointer-events:auto;cursor:pointer;clip-path:polygon(52% 0,80% 40%,100% 85%,100% 100%,0 100%,0 85%,20% 40%);-webkit-tap-highlight-color:transparent}
 .hero-tree{position:absolute;inset:0;z-index:0;width:100%;height:100%;user-select:none;pointer-events:none}
 .hero-star{animation:starpulse 2s ease-in-out infinite;position:absolute;z-index:3;left:52.3%;top:4%;width:30%;transform:translate(-50%,-50%);pointer-events:auto;transition:filter .4s ease,transform .4s ease}
 .hero-star img{display:block;width:100%;height:auto}
@@ -607,13 +607,15 @@ body:has(.job-dialog[open]){overflow:hidden}
 .season-dates{list-style:none;padding:0;line-height:2.2}
 
 /* home: pre-theatre offer stamp on the hero card and callout in the dinner section */
-.pt-stamp{--sw:clamp(88px,8vw,100px);position:absolute;z-index:4;right:calc(var(--sw) * -.4);top:calc(var(--sw) * -.5);width:var(--sw);aspect-ratio:1;border-radius:50%;background:var(--gold);color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;transform:rotate(-9deg);box-shadow:0 0 0 3px rgba(247,243,233,.9),0 14px 34px -12px rgba(8,12,32,.7);transition:transform .35s ease,box-shadow .35s ease;animation:ptstamp 5s ease-in-out infinite}
-.pt-stamp b{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,2.9vw,2.4rem);line-height:.95}
-.pt-stamp span{font-family:var(--label);font-size:clamp(10px,1vw,13px);letter-spacing:.22em;text-transform:uppercase;line-height:1.1}
-.pt-stamp i{font-style:normal;font-family:var(--label);font-size:clamp(8px,.8vw,10.5px);letter-spacing:.12em;text-transform:uppercase;line-height:1.15;margin-top:4px;max-width:70%}
-.pt-stamp:hover,.pt-stamp:focus-visible{transform:rotate(-3deg) scale(1.07);animation:none}
-@keyframes ptstamp{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(-6deg) scale(1.03)}}
-@media (max-width:640px){.pt-stamp{--sw:78px;right:-12px}.pt-stamp i{font-size:7.5px}}
+.pt-stamp{--sw:clamp(112px,10.5vw,130px);position:absolute;z-index:4;right:calc(-1 * min(var(--sw) * .5, (100vw - var(--cw)) / 2 - 6px));top:calc(var(--sw) * -.5);width:var(--sw);aspect-ratio:1;border-radius:50%;background:var(--gold);color:var(--blue);display:block;text-decoration:none;box-shadow:0 0 0 3px rgba(247,243,233,.9),0 14px 34px -12px rgba(8,12,32,.7);transition:transform .35s ease,box-shadow .35s ease;animation:ptstamp 5s ease-in-out infinite}
+.pt-stamp svg{display:block;width:100%;height:100%;overflow:visible}
+.pt-stamp .pts-arc{font-family:var(--label);font-size:18px;letter-spacing:.07em;fill:currentColor}
+.pt-stamp .pts-tap{font-family:var(--serif);font-style:italic;font-weight:600;font-size:22px;letter-spacing:.02em;fill:currentColor}
+.pt-stamp .pts-big{font-family:var(--serif);font-weight:600;font-size:62px;fill:currentColor}
+.pt-stamp .pts-off{font-family:var(--label);font-size:18px;letter-spacing:.34em;text-indent:.34em;fill:currentColor}
+.pt-stamp:hover,.pt-stamp:focus-visible{transform:scale(1.07);animation:none}
+@keyframes ptstamp{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@media (max-width:640px){.pt-stamp{--sw:102px}}
 @media (prefers-reduced-motion:reduce){.pt-stamp{animation:none}}
 .pt-callout{display:flex;align-items:center;gap:16px;margin-top:22px;padding:14px 18px;max-width:34em;border:1px solid var(--gold);border-radius:10px;background:var(--blue);color:var(--cream);text-decoration:none;font-size:15px;line-height:1.45;transition:background .25s,transform .25s}
 .pt-callout:hover,.pt-callout:focus-visible{background:#1A2038;transform:translateY(-2px)}
@@ -622,3 +624,6 @@ body:has(.job-dialog[open]){overflow:hidden}
 .pt-callout-badge i{font-style:normal;font-family:var(--label);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
 .pt-callout-txt strong{display:block;font-family:var(--serif);font-weight:600;font-size:1.25rem;color:var(--gold);margin-bottom:2px}
 @media (max-width:640px){.pt-callout{padding:12px 14px;gap:12px}.pt-callout-badge{width:56px;height:56px}}
+
+/* home: hovering anywhere on the tree lights the star too */
+.hero-tree-wrap:has(.hero-tree-link:hover) .hero-star{transform:translate(-50%,-50%) scale(1.08);filter:drop-shadow(0 0 10px rgba(255,236,170,.85)) drop-shadow(0 0 26px rgba(212,175,55,.65))}
