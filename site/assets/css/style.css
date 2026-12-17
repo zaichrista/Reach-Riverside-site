@@ -104,9 +104,9 @@ html[data-theme="night"] .hero{background:radial-gradient(55% 50% at 8% 18%,rgba
 .hero-star:hover,.hero-star:focus-visible{transform:translate(-50%,-50%) scale(1.08);filter:drop-shadow(0 0 10px rgba(255,236,170,.85)) drop-shadow(0 0 26px rgba(212,175,55,.65))}
 .hero-msg{position:relative;z-index:1;display:block;width:clamp(300px,46vw,700px);height:auto;margin:0 auto 6px;pointer-events:none;user-select:none}
 html[data-theme="night"] .hero-msg{filter:invert(1)}
-.hero-card{position:relative;z-index:1;width:var(--cw);aspect-ratio:1300/695;margin:12px auto 0;border-radius:18px;overflow:hidden;box-shadow:0 40px 90px -45px rgba(14,18,32,.45)}
-.hero-card img.bg{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.hero-card::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(8,12,32,.62),rgba(8,12,32,.18) 72%)}
+.hero-card{position:relative;z-index:1;width:var(--cw);aspect-ratio:1300/695;min-height:0;margin:12px auto 0;border-radius:18px;box-shadow:0 40px 90px -45px rgba(14,18,32,.45)}
+.hero-card img.bg{position:absolute;inset:0;border-radius:inherit;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(60% 60% at 50% 50%,rgba(8,12,32,.62),rgba(8,12,32,.18) 72%)}
 .hero-card .mark{position:absolute;z-index:2;left:50%;top:50%;width:min(clamp(150px,20vw,270px),calc(var(--cw) * .4));height:auto;transform:translate(-50%,-50%)}
 .daynight{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:26px;font-size:clamp(18px,1.6vw,23px);letter-spacing:.04em}
 .daynight button{background:none;border:0;font:inherit;color:var(--fg);opacity:.7;cursor:pointer;padding:6px 2px;transition:opacity .4s}
@@ -605,3 +605,20 @@ body:has(.job-dialog[open]){overflow:hidden}
 
 /* seasonal pages: per-page palettes hang off body.season--<page> */
 .season-dates{list-style:none;padding:0;line-height:2.2}
+
+/* home: pre-theatre offer stamp on the hero card and callout in the dinner section */
+.pt-stamp{--sw:clamp(88px,8vw,100px);position:absolute;z-index:4;right:calc(var(--sw) * -.4);top:calc(var(--sw) * -.5);width:var(--sw);aspect-ratio:1;border-radius:50%;background:var(--gold);color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;transform:rotate(-9deg);box-shadow:0 0 0 3px rgba(247,243,233,.9),0 14px 34px -12px rgba(8,12,32,.7);transition:transform .35s ease,box-shadow .35s ease;animation:ptstamp 5s ease-in-out infinite}
+.pt-stamp b{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,2.9vw,2.4rem);line-height:.95}
+.pt-stamp span{font-family:var(--label);font-size:clamp(10px,1vw,13px);letter-spacing:.22em;text-transform:uppercase;line-height:1.1}
+.pt-stamp i{font-style:normal;font-family:var(--label);font-size:clamp(8px,.8vw,10.5px);letter-spacing:.12em;text-transform:uppercase;line-height:1.15;margin-top:4px;max-width:70%}
+.pt-stamp:hover,.pt-stamp:focus-visible{transform:rotate(-3deg) scale(1.07);animation:none}
+@keyframes ptstamp{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(-6deg) scale(1.03)}}
+@media (max-width:640px){.pt-stamp{--sw:78px;right:-12px}.pt-stamp i{font-size:7.5px}}
+@media (prefers-reduced-motion:reduce){.pt-stamp{animation:none}}
+.pt-callout{display:flex;align-items:center;gap:16px;margin-top:22px;padding:14px 18px;max-width:34em;border:1px solid var(--gold);border-radius:10px;background:var(--blue);color:var(--cream);text-decoration:none;font-size:15px;line-height:1.45;transition:background .25s,transform .25s}
+.pt-callout:hover,.pt-callout:focus-visible{background:#1A2038;transform:translateY(-2px)}
+.pt-callout-badge{flex:none;width:68px;height:68px;border-radius:50%;background:var(--gold);color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg);line-height:1}
+.pt-callout-badge b{font-family:var(--serif);font-weight:600;font-size:1.55rem}
+.pt-callout-badge i{font-style:normal;font-family:var(--label);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.pt-callout-txt strong{display:block;font-family:var(--serif);font-weight:600;font-size:1.25rem;color:var(--gold);margin-bottom:2px}
+@media (max-width:640px){.pt-callout{padding:12px 14px;gap:12px}.pt-callout-badge{width:56px;height:56px}}
