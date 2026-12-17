@@ -39,13 +39,8 @@ html[data-theme="night"] .pt-label{color:var(--gold)}
 .pt-book h2{font-family:var(--serif);font-weight:400;color:var(--head);line-height:1.04;letter-spacing:-.01em;margin:0 0 .5em;font-size:clamp(2.2rem,3.8vw,3.5rem)}
 .pt-bigbtn{display:inline-block;text-decoration:none;background:var(--pill-solid-bg);color:var(--pill-solid-fg);border:1px solid var(--pill-solid-bg);border-radius:999px;padding:26px 64px;font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);transition:background .2s,color .2s,border-color .2s}
 .pt-bigbtn:hover,.pt-bigbtn:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--blue)}
-.pt-or{margin:1.4em 0 0;color:var(--head)}.pt-or a{color:inherit}
 .pt-wrap{max-width:1240px;margin:0 auto;padding:0 44px}
-.pt-offer{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;max-width:940px;margin:0 auto 22px;padding:16px 24px;background:var(--gold);color:var(--blue);border-radius:6px;text-align:center}
-.pt-offer-top{max-width:640px;margin:0 auto 26px}
-.pt-offer b{font-family:var(--serif);font-weight:600;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.1}.pt-offer span{font-size:14px}
 .pt-widget{display:flex;justify-content:center;min-height:120px}
-.pt-terms-sq{max-width:44em;margin:1.4em auto 0;font-size:12px;line-height:1.55;color:var(--fg);opacity:.75}
 @media(max-width:1100px){.pt-hero{padding-top:112px}}
 @media(max-width:860px){.pt-wrap{padding-left:20px;padding-right:20px}.pt-bigbtn{padding:22px 36px}.pt-hero .page-hero{padding-left:20px;padding-right:20px}}
 @media(max-width:640px){.pt-gap{height:clamp(80px,22svh,200px)}}
@@ -68,6 +63,14 @@ html[data-theme="night"] .pt-label{color:var(--gold)}
 .pt-info .qa .ans{padding:0 2rem 1.1rem 0}
 .pt-info .qa .ans p{margin:0}
 @media(max-width:860px){.pt-info{width:calc(100% - 28px);padding:32px 22px 36px;border-radius:10px}}
+.pt-herogrid{max-width:1240px;margin:0 auto;padding:0 44px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
+.pt-herogrid .page-hero{max-width:none;margin:0;padding:24px 0 16px}.pt-herogrid .page-hero h1{font-size:clamp(2.4rem,4.3vw,3.9rem)}
+.pt-bookbox{text-align:center}
+.pt-hero .cards{margin-top:8px;padding-bottom:36px}
+.pt-spacer{height:28px}.pt-spacer--end{height:96px}
+.pt-info .pt-tc-h{margin-top:2em;padding-top:1.2em;border-top:1px solid var(--rule);font-size:clamp(1.3rem,2vw,1.6rem)}
+.pt-info .pt-tc{font-size:14px;line-height:1.6;margin:0}
+@media(max-width:900px){.pt-herogrid{grid-template-columns:1fr;gap:20px;padding:0 20px}.pt-bookbox{padding:22px 18px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": "https://www.thereachriverside.com/pre-theatre.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thereachriverside.com/"}, {"@type": "ListItem", "position": 2, "name": "Pre-theatre dining", "item": "https://www.thereachriverside.com/pre-theatre.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://www.thereachriverside.com/pre-theatre.html#webpage", "url": "https://www.thereachriverside.com/pre-theatre.html", "name": "Pre-Theatre Dinner near Eventim Apollo & Riverside Studios", "isPartOf": {"@id": "https://www.thereachriverside.com/#website"}, "about": {"@id": "https://www.thereachriverside.com/#restaurant"}, "mentions": [{"@type": "PerformingArtsTheater", "name": "Eventim Apollo", "alternateName": "Hammersmith Apollo", "address": {"@type": "PostalAddress", "streetAddress": "45 Queen Caroline Street", "addressLocality": "London", "postalCode": "W6 9QH", "addressCountry": "GB"}}, {"@type": "PerformingArtsTheater", "name": "Riverside Studios", "address": {"@type": "PostalAddress", "streetAddress": "101 Queen Caroline Street", "addressLocality": "London", "postalCode": "W6 9BN", "addressCountry": "GB"}}], "description": "Pre-theatre dinner in Fulham Reach, four minutes' walk from Riverside Studios and seven from the Eventim Apollo. 20% off your entire bill on the day of your show with a valid ticket.", "inLanguage": "en-GB", "dateModified": "2026-12-17", "breadcrumb": {"@id": "https://www.thereachriverside.com/pre-theatre.html#breadcrumb"}, "mainEntity": {"@id": "https://www.thereachriverside.com/pre-theatre.html#offer"}, "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://www.opentable.co.uk/r/the-reach-riverside-reservations-london?restref=704265&lang=en-GB&ot_source=Restaurant%20website&ot_campaign=Pre-Theatre", "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]}, "result": {"@type": "Reservation", "name": "Book a pre-theatre table at The Reach Riverside"}}}</script>
@@ -96,12 +99,17 @@ html[data-theme="night"] .pt-label{color:var(--gold)}
 
 <main id="main" class="page">
 <div class="pt-band pt-hero">
+  <div class="pt-herogrid">
   <section class="page-hero" aria-labelledby="pt-h1">
     <p class="pt-label rv">Pre-theatre dining in Fulham Reach</p>
     <h1 id="pt-h1" class="rv">Dinner before the show</h1>
     <p class="rv">Eat by the river in Fulham Reach, then stroll to the Eventim Apollo (the Hammersmith Apollo) or Riverside Studios. Tell us your show time when you book and we will get you there.</p>
-    <div class="cta-row rv"><a class="pill pill--solid" href="https://www.opentable.co.uk/r/the-reach-riverside-reservations-london?restref=704265&amp;lang=en-GB&amp;ot_source=Restaurant%20website&amp;ot_campaign=Pre-Theatre" target="_blank" rel="noopener">Book your table</a></div>
+    <div class="cta-row rv"><a class="pill pill--solid" href="#book">Book your table</a></div>
   </section>
+  <aside class="pt-bookbox rv" id="book" aria-label="Book a table">
+  <div class="pt-widget"><script type="text/javascript" src="https://www.opentable.co.uk/widget/reservation/loader?rid=704265&amp;type=standard&amp;theme=standard&amp;color=1&amp;dark=false&amp;iframe=true&amp;domain=couk&amp;lang=en-GB&amp;newtab=false&amp;ot_source=Restaurant%20website&amp;ot_campaign=Pre-Theatre&amp;cfe=true"></script></div>
+</aside>
+  </div>
   <section class="cards" aria-label="Pre-theatre dining at a glance">
     <article class="card rv"><span class="tag">Riverside Studios</span><p class="pt-num">4 <small>minutes' walk</small></p><p>From our door to yours.</p></article>
     <article class="card rv"><span class="tag">Eventim Apollo</span><p class="pt-num">7 <small>minutes' walk</small></p><p>Still known to many as the Hammersmith Apollo.</p></article>
@@ -109,7 +117,7 @@ html[data-theme="night"] .pt-label{color:var(--gold)}
   </section>
 </div>
 
-<div class="pt-gap" aria-hidden="true"></div>
+<div class="pt-spacer" aria-hidden="true"></div>
 
 <section class="pt-band pt-info" aria-labelledby="pt-info-h">
   <h2 id="pt-info-h" class="rv">Dinner near the Eventim Apollo and Riverside Studios</h2>
@@ -121,19 +129,12 @@ html[data-theme="night"] .pt-label{color:var(--gold)}
   <ul class="rv"><li><strong>Riverside Studios:</strong> 4 minutes' walk from our door.</li><li><strong>Eventim Apollo (Hammersmith Apollo):</strong> 7 minutes' walk.</li><li><strong>Our address:</strong> Goldhurst House, Parr's Way, London W6 9AN.</li></ul>
   <h2 class="rv pt-faq-h">Pre-theatre questions</h2>
   <div class="pt-faq rv"><details class="qa"><summary><h3>Is there a restaurant near the Eventim Apollo?</h3></summary><div class="ans"><p>Yes. The Reach Riverside is a family-run Mediterranean restaurant, bar and lounge at Goldhurst House, Parr's Way, London W6 9AN, seven minutes' walk from the Eventim Apollo. Many people still know the venue as the Hammersmith Apollo.</p></div></details><details class="qa"><summary><h3>Is there a restaurant near Riverside Studios?</h3></summary><div class="ans"><p>Yes. We are four minutes' walk from Riverside Studios, by the river in Fulham Reach.</p></div></details><details class="qa"><summary><h3>Do you offer a pre-theatre discount?</h3></summary><div class="ans"><p>Yes. You get 20% off your entire bill on the day of your show when you show a valid ticket. It is subject to availability, cannot be combined with any other offer, and a discretionary 12.5% service charge is added to the bill. We may change or withdraw the offer.</p></div></details><details class="qa"><summary><h3>How do I book a table before a show?</h3></summary><div class="ans"><p>Book online through OpenTable or call 020 8167 7999. Tell us your show time when you book so we can plan your table around it.</p></div></details><details class="qa"><summary><h3>Will I get to my show on time?</h3></summary><div class="ans"><p>Please arrive on time for your booking. We cannot guarantee you will reach your show if you are late. The walk is four minutes to Riverside Studios and seven to the Eventim Apollo.</p></div></details><details class="qa"><summary><h3>Can I come back for a drink after the show?</h3></summary><div class="ans"><p>Yes. Our kitchen is open until 10pm and we serve drinks until midnight, so you can eat before the show and return for a drink afterwards.</p></div></details><details class="qa"><summary><h3>What are your opening hours on show days?</h3></summary><div class="ans"><p>We are open Monday to Friday from 11am to 12am, and Saturday and Sunday from 9am to 12am.</p></div></details></div>
+  <h2 class="pt-tc-h">Terms and conditions</h2>
+  <p class="pt-tc">Subject to availability. A discretionary service charge of 12.5% is added to your bill. Please arrive on time, we cannot guarantee you will reach your show if you are late. We may change or withdraw the offer; confirmed bookings will be contacted. Not available with any other offer.</p>
 </section>
 
-<div class="pt-gap pt-gap--s" aria-hidden="true"></div>
+<div class="pt-spacer pt-spacer--end" aria-hidden="true"></div>
 
-<div class="x-hold" id="book">
-<section class="pt-band pt-book x-window" aria-labelledby="pt-book-h">
-  <h2 id="pt-book-h" class="rv">Book your pre-show table</h2>
-  <div class="pt-offer pt-offer-top rv"><b>Save 20% on your entire bill*</b><span>*On the day of your show, with a valid ticket.</span></div>
-  <div class="pt-widget rv"><script type="text/javascript" src="https://www.opentable.co.uk/widget/reservation/loader?rid=704265&amp;type=standard&amp;theme=standard&amp;color=1&amp;dark=false&amp;iframe=true&amp;domain=couk&amp;lang=en-GB&amp;newtab=false&amp;ot_source=Restaurant%20website&amp;ot_campaign=Pre-Theatre&amp;cfe=true"></script></div>
-  <p class="pt-or rv">or call <a href="tel:02081677999">020 8167 7999</a></p>
-  <p class="pt-terms-sq rv">Subject to availability. A discretionary service charge of 12.5% is added to your bill. Please arrive on time, we cannot guarantee you will reach your show if you are late. We may change or withdraw the offer; confirmed bookings will be contacted. Not available with any other offer.</p>
-</section>
-</div>
 
 </main>
 <footer class="site-footer">
@@ -158,5 +159,4 @@ html[data-theme="night"] .pt-label{color:var(--gold)}
   <div class="foot-base"><span>&copy; 2026 by The Reach Riverside.</span><span>A family-run Mediterranean restaurant by the river in Fulham Reach</span></div>
 </footer>
 <script src="assets/js/main.js"></script>
-<script src="assets/js/christmas-menu.js"></script>
 </body></html>
