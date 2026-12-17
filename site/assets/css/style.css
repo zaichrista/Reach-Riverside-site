@@ -165,7 +165,7 @@ dl.facts{margin-left:0;margin-right:0}
 .roast-pin{position:relative;height:260svh;margin:0 44px}
 .roast{position:sticky;top:0;height:100svh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden}
 .roast>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--roast-zoom,1.12));will-change:transform}
-.roast::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,12,32,.08),rgba(8,12,32,.16));z-index:1}
+.roast::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(8,12,32,.62) 0%,rgba(8,12,32,.38) 48%,rgba(8,12,32,.08) 100%);z-index:1}
 .roast .in{position:relative;z-index:2;padding:24px;text-shadow:0 1px 14px rgba(8,12,32,.65),0 0 3px rgba(8,12,32,.35)}
 .roast{padding-top:104px}
 @media (max-width:1100px){ .roast{padding-top:84px} }
