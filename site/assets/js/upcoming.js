@@ -32,5 +32,8 @@ if (strip || band) {
         '<a class="pill pill--solid" href="' + BOOK + '" target="_blank" rel="noopener">Book your table</a></article>').join("") + MORE + "</div>";
       band.hidden = false;
     }
-  }).catch(showDefaults);
+  }).catch(() => {
+    /* keep the snapshot written by scripts/prerender-menus.mjs, if there is one */
+    if (!(strip && strip.innerHTML.trim()) && !(band && band.innerHTML.trim())) showDefaults();
+  });
 }

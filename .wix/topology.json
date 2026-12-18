@@ -1,20 +1,20 @@
 {
   "production": {
-    "id": "c83bc06c-0b97-4cad-91d7-09d6eed7234f",
+    "id": "32c6eb6b-46b8-462d-8ede-3f8edb2818c4",
     "site": {
-      "main": "https://8h67ea-instant-jmqpxxquacnn-blessingsholdings-1411.wix-site-host.com"
+      "main": "https://2hl5sk-instant-jmqpxxquacnn-blessingsholdings-1411.wix-site-host.com"
     },
     "dashboard": {
-      "main": "https://manage.wix.com/dashboard/5406b592-edea-4243-8ac5-487a3fc4a1fe?apps-override=c83bc06c-0b97-4cad-91d7-09d6eed7234f"
+      "main": "https://manage.wix.com/dashboard/5406b592-edea-4243-8ac5-487a3fc4a1fe?apps-override=32c6eb6b-46b8-462d-8ede-3f8edb2818c4"
     }
   },
   "preview": {
-    "id": "5d6f0c50-0f1f-4cf7-80d3-b5d691873c74",
+    "id": "b87f0403-575a-4c25-824a-e6afc221db2f",
     "site": {
-      "main": "https://qrslvc-instant-jmqpxxquacnn-blessingsholdings-1411.wix-site-host.com"
+      "main": "https://kmjsnl-instant-jmqpxxquacnn-blessingsholdings-1411.wix-site-host.com"
     },
     "dashboard": {
-      "main": "https://manage.wix.com/dashboard/5406b592-edea-4243-8ac5-487a3fc4a1fe?apps-override=5d6f0c50-0f1f-4cf7-80d3-b5d691873c74"
+      "main": "https://manage.wix.com/dashboard/5406b592-edea-4243-8ac5-487a3fc4a1fe?apps-override=b87f0403-575a-4c25-824a-e6afc221db2f"
     }
   }
 }

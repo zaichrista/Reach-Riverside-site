@@ -122,12 +122,14 @@ function draw(d) {
 
 var cached = null;
 try { cached = JSON.parse(localStorage.getItem(CACHE)); } catch (e) {}
+/* the page may already hold a snapshot written by scripts/prerender-menus.mjs; keep it until the CMS answers */
+var snapshot = !!(root.innerHTML && root.innerHTML.trim());
 if (cached && cached.rows) draw(cached);
-else root.innerHTML = '<p class="menu-note" aria-live="polite">Loading the menu…</p>';
+else if (!snapshot) root.innerHTML = '<p class="menu-note" aria-live="polite">Loading the menu…</p>';
 
 fetchAll().then(function (d) {
   draw(d);
   try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch (e) {}
 }).catch(function () {
-  if (!cached) root.innerHTML = '<p class="menu-note">We couldn\'t load the menu just now. Please refresh, or call us on <a href="tel:02081677999">020 8167 7999</a>.</p>';
+  if (!cached && !snapshot) root.innerHTML = '<p class="menu-note">We couldn\'t load the menu just now. Please refresh, or call us on <a href="tel:02081677999">020 8167 7999</a>.</p>';
 });

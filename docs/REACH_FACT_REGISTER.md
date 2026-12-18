@@ -96,3 +96,7 @@ Facts that currently exist as hand-copied text in several places and will drift 
 6. F07/F09 — Resos display name and the real Google Business Profile state.
 7. F33–F38 — who owns the Christmas on/off lifecycle and by when.
 8. F04/F21/F24 — exact entrance/pin, verified walking times, accessibility statement (omit until verified).
+
+## Updates
+
+- **18 Dec 2026, F14:** owner confirmed there is no £25 express lunch. The offer is the Lunch Prix Fixe: two courses £23.50, three £28.50, Monday to Friday, 12 midday to 3pm. `faq.html` updated to match.
