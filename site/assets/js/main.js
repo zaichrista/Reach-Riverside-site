@@ -252,3 +252,15 @@
   if(cue.complete===false) cue.addEventListener('load',place);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(place);
 })();
+
+/* Christmas Day push: live until the end of 25 Dec 2026 (London time), then switches itself off */
+(function(){
+  var URL='https://www.opentable.co.uk/booking/experiences-availability?rid=704265&restref=704265&experienceId=890122&utm_source=external&utm_medium=referral&utm_campaign=shared';
+  var today; try{ today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date()); }catch(e){ today=new Date().toISOString().slice(0,10); }
+  if(today>'2026-12-25') return;
+  var root=document.documentElement; root.classList.add('xd-on');
+  var bar=document.createElement('a');
+  bar.className='xd-bar'; bar.href=URL; bar.target='_blank'; bar.rel='noopener';
+  bar.innerHTML='<span class="xd-bar-t"><b>Open all day on Christmas Day</b> &middot; Lunch &amp; dinner, Friday 25 Dec</span><span class="xd-bar-b">Book now</span>';
+  document.body.appendChild(bar);
+})();

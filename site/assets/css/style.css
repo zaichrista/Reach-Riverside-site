@@ -627,3 +627,22 @@ body:has(.job-dialog[open]){overflow:hidden}
 
 /* home: hovering anywhere on the tree lights the star too */
 .hero-tree-wrap:has(.hero-tree-link:hover) .hero-star{transform:translate(-50%,-50%) scale(1.08);filter:drop-shadow(0 0 10px rgba(255,236,170,.85)) drop-shadow(0 0 26px rgba(212,175,55,.65))}
+
+/* Christmas Day push (shown only while html.xd-on, set by main.js until 25 Dec 2026) */
+.xd-stamp,.xd-only{display:none}
+.xd-on .xd-stamp{display:block}
+.xd-on .pt-stamp:not(.xd-stamp){display:none}
+.xd-on .xd-only{display:block}
+.xd-stamp .pts-big{font-size:46px}
+.xd-bar{display:none}
+.xd-on .xd-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:65;display:flex;align-items:center;gap:16px;max-width:calc(100vw - 24px);padding:9px 10px 9px 20px;border-radius:999px;background:var(--blue);color:var(--cream);text-decoration:none;font-size:14px;line-height:1.25;box-shadow:0 0 0 1px var(--gold),0 14px 34px -10px rgba(8,12,32,.7)}
+.xd-bar b{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--gold)}
+.xd-bar-b{flex:none;padding:.6em 1.2em;border-radius:999px;background:var(--gold);color:var(--blue);font-size:13px;font-weight:600;letter-spacing:.02em;transition:background .25s,color .25s}
+.xd-bar:hover .xd-bar-b,.xd-bar:focus-visible .xd-bar-b{background:var(--cream)}
+.xd-line{position:relative;z-index:1;margin:0 auto 4px;font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,2vw,1.4rem);color:var(--head)}
+html[data-theme="night"] .xd-line{color:#fff}
+.xd-line a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.xd-box{max-width:40em;margin:0 0 22px;padding:16px 20px;border:1px solid var(--gold);border-radius:12px;background:var(--blue);color:var(--cream)}
+.xd-box strong{display:block;font-family:var(--serif);font-weight:600;font-size:1.4rem;color:var(--gold);margin-bottom:4px}
+.xd-box p{margin:0 0 12px;color:var(--cream);font-size:16px}
+@media (max-width:640px){.xd-on .xd-bar{left:12px;right:12px;bottom:10px;transform:none;max-width:none;gap:10px;padding:8px 8px 8px 16px;font-size:13px}.xd-bar-t{flex:1}.xd-bar b{display:block}.xd-stamp .pts-big{font-size:44px}}
