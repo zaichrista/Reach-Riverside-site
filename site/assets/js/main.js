@@ -261,6 +261,6 @@
   var root=document.documentElement; root.classList.add('xd-on');
   var bar=document.createElement('a');
   bar.className='xd-bar'; bar.href=URL; bar.target='_blank'; bar.rel='noopener';
-  bar.innerHTML='<span class="xd-bar-t"><b>Open all day on Christmas Day</b> &middot; Lunch &amp; dinner, Friday 25 Dec</span><span class="xd-bar-b">Book now</span>';
+  bar.innerHTML='<span class="xd-bar-t"><b>We&rsquo;re open all day on Christmas Day.</b> Book your table now!</span><span class="xd-bar-b">Book now</span>';
   document.body.appendChild(bar);
 })();
