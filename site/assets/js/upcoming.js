@@ -5,6 +5,15 @@ import { fetchEvents } from "../../js/wix/events.js";
 const strip = document.getElementById("up-strip"), band = document.getElementById("up-band");
 if (strip || band) {
   const BOOK = "https://www.opentable.co.uk/r/the-reach-riverside-reservations-london?restref=704265&lang=en-GB&ot_source=Restaurant%20website";
+  /* events with their own OpenTable experience: matched on the event title */
+  const OT = "https://www.opentable.co.uk/booking/experiences-availability?rid=704265&restref=704265&experienceId=";
+  const OT_TAIL = "&utm_source=external&utm_medium=referral&utm_campaign=shared";
+  const bookFor = e => {
+    const t = String(e.title || "");
+    if (/new\s*year|\bnye\b/i.test(t)) return OT + "891083" + OT_TAIL;
+    if (/christmas|xmas|festive/i.test(t)) return OT + "890122" + OT_TAIL;
+    return BOOK;
+  };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const fmt = (iso, tz, o) => { try { return new Intl.DateTimeFormat("en-GB", Object.assign({ timeZone: tz || "Europe/London" }, o)).format(new Date(iso)); } catch (e) { return ""; } };
   const day = e => fmt(e.startDateIso, e.timeZoneId, { weekday: "short", day: "numeric", month: "short" });
@@ -29,7 +38,7 @@ if (strip || band) {
         '<article class="up-card">' + (e.imageUrl ? '<img src="' + esc(e.imageUrl) + '" alt="" loading="lazy">' : "") +
         '<span class="tag">' + esc(when(e)) + (e.locationName ? " · " + esc(e.locationName) : "") + "</span><h3>" + esc(e.title) + "</h3>" +
         (e.shortDescription ? "<p>" + esc(e.shortDescription) + "</p>" : "") +
-        '<a class="pill pill--solid" href="' + BOOK + '" target="_blank" rel="noopener">Book your table</a></article>').join("") + MORE + "</div>";
+        '<a class="pill pill--solid" href="' + esc(bookFor(e)) + '" target="_blank" rel="noopener">Book your table</a></article>').join("") + MORE + "</div>";
       band.hidden = false;
     }
   }).catch(() => {
