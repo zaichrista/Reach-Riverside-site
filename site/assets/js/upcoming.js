@@ -10,7 +10,7 @@ if (strip || band) {
   const OT_TAIL = "&utm_source=external&utm_medium=referral&utm_campaign=shared";
   const bookFor = e => {
     const t = String(e.title || "");
-    if (/new\s*year|\bnye\b/i.test(t)) return OT + "891083" + OT_TAIL;
+    if (/new\s*year|\bnye\b/i.test(t)) return OT + "892489" + OT_TAIL;
     if (/christmas|xmas|festive/i.test(t)) return OT + "890122" + OT_TAIL;
     return BOOK;
   };

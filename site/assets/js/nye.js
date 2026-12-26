@@ -2,7 +2,7 @@
 (function(){
   var today; try{ today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date()); }catch(e){ today=new Date().toISOString().slice(0,10); }
   if(today>'2026-12-31'){ if(document.body.classList.contains('nye-page')) location.replace('whats-on.html'); return; }
-  var URL='https://www.opentable.co.uk/booking/experiences-availability?rid=704265&restref=704265&experienceId=891083&utm_source=external&utm_medium=referral&utm_campaign=shared';
+  var URL='https://www.opentable.co.uk/booking/experiences-availability?rid=704265&restref=704265&experienceId=892489&utm_source=external&utm_medium=referral&utm_campaign=shared';
   var root=document.documentElement; root.classList.add('nye-on');
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
