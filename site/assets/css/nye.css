@@ -1,0 +1,38 @@
+/* New Year's Eve push: active only while html.nye-on (nye.js, until the end of 31 Dec 2026 London time) */
+.nye-home .hero-card .mark{visibility:hidden}
+.nye-home .brand{visibility:hidden}
+.nye-string{position:fixed;z-index:61;left:0;top:-120vh;width:2px;height:120vh;background:linear-gradient(90deg,#8b9099,#e4e7eb 45%,#6d727b);pointer-events:none;will-change:transform}
+.nye-ball{position:fixed;z-index:61;left:0;top:0;display:block;border-radius:50%;box-shadow:0 16px 34px -6px rgba(8,12,32,.5);will-change:transform;-webkit-tap-highlight-color:transparent}
+.nye-ball canvas,.nye-hang canvas{display:block;width:100%;height:100%}
+.nye-ball img{position:absolute;left:50%;top:50%;width:86.2%;height:auto;transform:translate(-50%,-50%);filter:invert(1) drop-shadow(0 0 3px rgba(255,255,255,.75));pointer-events:none}
+.nye-ball:focus-visible{outline:4px solid var(--gold);outline-offset:5px}
+.nye-over{z-index:96}
+@media (min-width:641px){.nye-home .up-strip{width:min(196px,28%)}}
+@media (max-width:640px){.nye-home .head-right{flex:1}.nye-home .brand{display:none}.nye-home .head-right .pill--solid{margin-right:auto}}
+.nye-clock{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;width:100%}
+.nye-clock>span:first-child{text-align:right}.nye-clock>span:last-child{text-align:left}
+.nye-on .pt-stamp:not(.nye-stamp){display:none}
+.nye-stamp .pts-big{font-size:46px}
+.nye-free::after{display:none!important}
+.nye-scene{position:fixed;inset:0;z-index:90;pointer-events:none;visibility:hidden}
+.nye-dim{position:absolute;inset:0;background:#14142b;opacity:0}
+.nye-panel h1:focus{outline:0}
+.nye-lights{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+@media (max-width:640px){.nye-on .up-strip{left:12px;right:12px;width:auto;padding:8px 14px}.nye-on .up-strip b{display:none}.nye-on .up-strip li{border-top:0;padding:2px 0}.nye-on .up-strip ul{margin-bottom:2px}.nye-clock{margin-bottom:44px}}
+
+/* New Year's Eve page */
+.nye-page .page{padding-top:0}
+.nye-panel{--hb:clamp(110px,18svh,170px);overflow:hidden;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(84px + var(--hb) * .62) 24px 40px}
+.nye-card{position:relative;width:100%;max-width:880px;border-radius:14px;padding:calc(var(--hb) * .42 + 30px) 32px 52px}
+.nye-page .pt-band{background:rgba(250,247,239,.93)}
+html[data-theme="night"] .nye-page .pt-band{background:rgba(14,18,32,.9)}
+.nye-hang{position:absolute;top:calc(var(--hb) * -.62);left:50%;width:var(--hb);aspect-ratio:1;transform:translateX(-50%);filter:drop-shadow(0 12px 20px rgba(8,12,32,.35))}
+.nye-hang::before{content:"";position:absolute;left:50%;bottom:99%;width:2px;height:100vh;margin-left:-1px;background:linear-gradient(90deg,#8b9099,#e4e7eb 45%,#6d727b)}
+.nye-panel h1{font-family:var(--serif);font-weight:400;color:var(--head);font-size:clamp(2.8rem,6.6vw,5.6rem);line-height:1;letter-spacing:-.01em;margin:0 auto .3em;max-width:12em;text-wrap:balance}
+.nye-panel p{margin:0 auto 1.6em;max-width:33em;font-size:clamp(17px,1.4vw,19px);line-height:1.6}
+.nye-panel .pt-label{margin:0 auto 16px;font-size:13px}
+.nye-end{width:calc(100% - 48px);max-width:880px;margin:0 auto 96px;padding:52px 32px;border-radius:14px;text-align:center}
+.nye-end h2{font-family:var(--serif);font-weight:400;color:var(--head);font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1.08;margin:0 0 .5em}
+.nye-end p{margin:0 auto 1.5em;max-width:32em}
+@media (max-width:640px){.nye-panel{padding-left:14px;padding-right:14px}.nye-card{padding-left:20px;padding-right:20px;padding-bottom:40px}.nye-panel .pt-label{font-size:12px;letter-spacing:.14em}.nye-end{width:calc(100% - 28px);padding:36px 20px}.nye-end a{white-space:nowrap}}
+.nye-end a{white-space:nowrap}.nye-end h2{text-wrap:balance}
