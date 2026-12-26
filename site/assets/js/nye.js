@@ -9,7 +9,8 @@
   /* booking CTAs: written buttons and links that go to OpenTable, plus in-page "Book" buttons */
   function ctas(){
     document.querySelectorAll('a[href*="opentable.co.uk"],a.pill[href="#book"]').forEach(function(a){
-      if(a.closest('.ot-widget,.part')||a.dataset.nye) return; /* .part = brunch, lunch and dinner: normal booking */
+      /* normal booking stays on: brunch, lunch and dinner (.part), Sunday roast, and pre-theatre */
+      if(a.dataset.nye||a.closest('.ot-widget,.part,.roast,body.pt:not(.nye-page) main')||/roast|pre-theatre/i.test(a.textContent)) return;
       a.dataset.nye='1'; a.href=URL; a.target='_blank'; a.rel='noopener';
       if(a.classList.contains('pill')) a.textContent=a.closest('.site-header,.menu-head')?'Book NYE':"Book New Year's Eve";
     });
