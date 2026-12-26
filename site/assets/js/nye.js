@@ -17,6 +17,25 @@
   }
   ctas(); new MutationObserver(ctas).observe(document.body,{childList:true,subtree:true});
 
+  /* set menu drop-downs on the New Year's Eve page, one open at a time. Listens on the document because
+     the homepage can swap that page in without running its scripts. */
+  function openCourse(sec,open){
+    var y=sec.getBoundingClientRect().top+scrollY-84;
+    sec.parentNode.querySelectorAll('.mh').forEach(function(o){
+      var on=o===sec&&open;
+      if(o!==sec&&o.dataset.open==='true'&&(o.compareDocumentPosition(sec)&4)) y-=o.querySelector('.mh-panel').offsetHeight; /* a course closing above moves this one up */
+      o.dataset.open=on?'true':'false'; o.querySelector('button').setAttribute('aria-expanded',on?'true':'false');
+    });
+    if(open) setTimeout(function(){ window.scrollTo({top:y,behavior:reduced?'auto':'smooth'}); },60);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.nye-menu .mh>button'); if(!b) return;
+    var sec=b.parentNode, open=sec.dataset.open!=='true'; openCourse(sec,open);
+    if(open) history.replaceState(history.state,'','#'+sec.id);
+  });
+  var linked=location.hash.length>1&&document.getElementById(location.hash.slice(1));
+  if(linked&&linked.matches('.nye-menu .mh')) openCourse(linked,true);
+
   /* silver mirror ball: small tiles on a turning sphere; "party" adds coloured reflections, the ball itself stays silver */
   function Ball(cv){
     var c=cv.getContext('2d'), rows=22, hues=[44,330,205,275,18];
@@ -156,7 +175,7 @@
       if(!m||!f) throw 0;
       im.src='assets/img/reach-sketch.jpg';
       return (im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){
-        next={main:document.adoptNode(m),foot:document.adoptNode(f),css:[].map.call(d.querySelectorAll('head style'),function(x){ return x.textContent; }).join('\n'),cls:d.body.className,title:d.title,img:im};
+        next={main:document.adoptNode(m),foot:document.adoptNode(f),css:[].map.call(d.querySelectorAll('head>style'),function(x){ return x.textContent; }).join('\n'),cls:d.body.className,title:d.title,img:im};
         [].forEach.call(next.main.querySelectorAll('.rv'),function(x){ x.classList.add('in'); });
       });
     }).catch(function(){ next=null; });

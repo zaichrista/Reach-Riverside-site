@@ -36,3 +36,16 @@ html[data-theme="night"] .nye-page .pt-band{background:rgba(14,18,32,.9)}
 .nye-end p{margin:0 auto 1.5em;max-width:32em}
 @media (max-width:640px){.nye-panel{padding-left:14px;padding-right:14px}.nye-card{padding-left:20px;padding-right:20px;padding-bottom:40px}.nye-panel .pt-label{font-size:12px;letter-spacing:.14em}.nye-end{width:calc(100% - 28px);padding:36px 20px}.nye-end a{white-space:nowrap}}
 .nye-end a{white-space:nowrap}.nye-end h2{text-wrap:balance}
+/* set menu: same drop-downs as the Christmas page (.mh in style.css); the card starts at the top so it does not jump when a course opens */
+.nye-panel{justify-content:flex-start}
+.nye-card{max-width:1160px}
+.nye-panel .nye-price{margin:0 auto .3em;font-family:var(--serif);font-size:clamp(3rem,5vw,4.2rem);line-height:1;color:var(--head);font-variant-numeric:lining-nums}
+.nye-price small{margin-left:.6em;font-family:var(--label);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg)}
+.nye-menu{margin-top:52px;border-top:1px solid var(--rule)}
+.nye-menu .mrow{text-align:left}
+.nye-menu .mh>button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.nye-panel .menu-foot{margin:36px auto 0;max-width:46em;font-size:13px;line-height:1.7}
+.nye-gap{height:clamp(60px,18svh,200px)}
+.nye-end .facts{max-width:620px;margin:0 auto;text-align:left}
+@media (max-width:640px){.nye-menu{margin-top:36px}}
+@media (prefers-reduced-motion:reduce){.nye-menu .mh-panel{transition:none}}
