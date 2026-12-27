@@ -38,7 +38,7 @@ if (strip || band) {
         '<article class="up-card">' + (e.imageUrl ? '<img src="' + esc(e.imageUrl) + '" alt="" loading="lazy">' : "") +
         '<span class="tag">' + esc(when(e)) + (e.locationName ? " · " + esc(e.locationName) : "") + "</span><h3>" + esc(e.title) + "</h3>" +
         (e.shortDescription ? "<p>" + esc(e.shortDescription) + "</p>" : "") +
-        '<a class="pill pill--solid" href="' + esc(bookFor(e)) + '" target="_blank" rel="noopener">Book your table</a></article>').join("") + MORE + "</div>";
+        '<a class="pill pill--solid" href="' + esc(bookFor(e)) + '" target="_blank" rel="noopener">' + (/new\s*year|\bnye\b/i.test(e.title) ? "Book New Year&rsquo;s Eve" : "Book your table") + '</a></article>').join("") + MORE + "</div>";
       band.hidden = false;
     }
   }).catch(() => {

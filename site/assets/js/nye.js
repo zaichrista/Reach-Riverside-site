@@ -6,16 +6,7 @@
   var root=document.documentElement; root.classList.add('nye-on');
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* booking CTAs: written buttons and links that go to OpenTable, plus in-page "Book" buttons */
-  function ctas(){
-    document.querySelectorAll('a[href*="opentable.co.uk"],a.pill[href="#book"]').forEach(function(a){
-      /* normal booking stays on: brunch, lunch and dinner (.part), Sunday roast, and pre-theatre */
-      if(a.dataset.nye||a.closest('.ot-widget,.part,.roast,body.pt:not(.nye-page) main')||/roast|pre-theatre/i.test(a.textContent)) return;
-      a.dataset.nye='1'; a.href=URL; a.target='_blank'; a.rel='noopener';
-      if(a.classList.contains('pill')) a.textContent=a.closest('.site-header,.menu-head')?'Book NYE':"Book New Year's Eve";
-    });
-  }
-  ctas(); new MutationObserver(ctas).observe(document.body,{childList:true,subtree:true});
+  /* general booking buttons keep the normal booking link: only New Year's Eve items (its page, event card and badge) use URL */
 
   /* set menu drop-downs on the New Year's Eve page, one open at a time. Listens on the document because
      the homepage can swap that page in without running its scripts. */
