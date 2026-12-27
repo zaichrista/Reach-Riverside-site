@@ -132,7 +132,10 @@
   /* let the hero scroll away at once instead of holding, so the page and the ball move together */
   if(hero.parentNode.classList.contains('hold')) hero.parentNode.classList.add('nye-free');
   var ball=Fly('a',mark.offsetWidth*1.16), scene=Scene();
-  ball.el.href=PAGE; ball.el.setAttribute('aria-label',"New Year's Eve at The Reach Riverside");
+  ball.el.href=PAGE; ball.el.setAttribute('aria-label',"Tap me: New Year's Eve at The Reach Riverside");
+  /* "tap me" curves around the ball's top left, ending just before the string; it goes as the ball leaves the hero */
+  ball.logo.insertAdjacentHTML('beforebegin','<svg class="nye-tap" viewBox="0 0 100 100" aria-hidden="true"><path id="nye-tap-arc" d="M-3.5 50A53.5 53.5 0 0 1 50 -3.5" fill="none"/><text text-anchor="end"><textPath href="#nye-tap-arc" startOffset="94%">tap me</textPath></text></svg>');
+  var tap=ball.el.querySelector('.nye-tap');
 
   /* where the ball belongs at a given scroll: it leaves with the hero, then settles small in the header */
   var home={};
@@ -146,7 +149,7 @@
     return {x:mix(home.x,home.dx,e),y:mix(home.y-s,home.dy,e),d:mix(home.d,home.dd,e),p:e};
   }
   var idle=0, raf=0, last=0, busy=false, away=null;
-  function render(){ var q=spot(Math.max(0,scrollY)); ball.place(q.x,q.y,q.d); ball.draw(idle+scrollY*.0045,0); return q; }
+  function render(){ var q=spot(Math.max(0,scrollY)); ball.place(q.x,q.y,q.d); tap.style.opacity=1-clamp(q.p*4); ball.draw(idle+scrollY*.0045,0); return q; }
   function frame(now){
     raf=0; if(busy||away) return;
     var dt=last?Math.min(now-last,60):16; last=now;
@@ -216,7 +219,7 @@
       if(!t0) t0=prev=now;
       var dt=Math.min(now-prev,34)/1000; prev=now; t+=dt;
       if(!box){
-        var k=clamp(t*1000/OPEN), e=ease(k); spin+=dt*mix(.4,2.2,e);
+        var k=clamp(t*1000/OPEN), e=ease(k); spin+=dt*mix(.4,2.2,e); tap.style.opacity=Math.min(tap.style.opacity,1-clamp(k*3));
         ball.draw(spin,Math.max(.01,e)); scene.draw(ball.x,ball.y,glide(clamp(k*.8+.2)),t); scene.level(e,ease(clamp(k*1.3)));
         if(k===1){
           swapIn(); away.end=finish; box=document.querySelector('.nye-hang'); box.style.visibility='hidden';
